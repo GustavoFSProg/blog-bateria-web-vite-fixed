@@ -69,8 +69,9 @@ function Header() {
               cursor: "pointer",
               marginTop: "6px",
             }}
+            to="/login"
           >
-            ADMIN
+            LOGIN
           </Link>
           <Link
             style={{

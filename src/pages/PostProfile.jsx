@@ -186,10 +186,37 @@ function PostProfile() {
                         // background: "yellow",
                         // marginLeft: "-55px",
                         cursor: "pointer",
+                        alignItems: "center",
                       }}
                     >
                       {likes === true ? (
-                        <button disabled="true" onClick={() => UpdateLikes()}>
+                        // <div
+                        //   style={{
+                        //     display: "flex",
+                        //     width: "100px",
+                        //     height: "auto",
+                        //     justifyContent: "center",
+                        //     // marginLeft: "-55px",
+                        //     cursor: "pointer",
+                        //     alignItems: "center",
+                        //   }}
+                        //   disabled="true"
+                        // >
+                        <button
+                          style={{
+                            background: "none",
+                            border: "none",
+                            color: "white",
+                            cursor: "pointer",
+                            justifyContent: "center",
+                            // background: "gray",
+                            display: "flex",
+
+                            alignItems: "center",
+                          }}
+                          disabled="true"
+                          onClick={() => UpdateLikes()}
+                        >
                           <ThumbUpAltIcon />
                           <span
                             style={{
@@ -201,17 +228,44 @@ function PostProfile() {
                           </span>
                         </button>
                       ) : (
-                        <button onClick={() => UpdateLikes()}>
-                          <ThumbUpAltIcon />
-                          <span
+                        // </div>
+                        <div
+                          style={{
+                            display: "flex",
+                            width: "100px",
+                            height: "auto",
+                            justifyContent: "center",
+                            // background: "yellow",
+                            // marginLeft: "-55px",
+                            cursor: "pointer",
+                            alignItems: "center",
+                          }}
+                        >
+                          <button
                             style={{
-                              marginLeft: "7px",
-                              fontSize: "21px",
+                              background: "none",
+                              border: "none",
+                              color: "white",
+                              cursor: "pointer",
+                              justifyContent: "center",
+                              // background: "gray",
+                              display: "flex",
+
+                              alignItems: "center",
                             }}
+                            onClick={() => UpdateLikes()}
                           >
-                            {post.likes}
-                          </span>
-                        </button>
+                            <ThumbUpAltIcon />
+                            <span
+                              style={{
+                                marginLeft: "7px",
+                                fontSize: "21px",
+                              }}
+                            >
+                              {post.likes}
+                            </span>
+                          </button>
+                        </div>
                       )}
                     </div>
                   </p>

@@ -100,10 +100,14 @@ function App() {
     }
   }
 
-  function goToProfile(id) {
+  async function goToProfile(id) {
     localStorage.setItem("ID", id);
 
+    const { updateLikes } = await api.put(`/views/${id}`);
+
     navigate("/profile");
+
+    return updateLikes;
   }
 
   useEffect(() => {
