@@ -1,5 +1,8 @@
+import { useState } from "react";
 import Header from "../Components/Header";
 import styled from "styled-components";
+import api from "../api";
+import { useNavigate } from "react-router-dom";
 
 const Button = styled.button`
   display: flex;
@@ -46,6 +49,32 @@ const ContainerGeral = styled.div`
 `;
 
 function Login() {
+  const [email, setEmail] = useState("gusta@gmail.com");
+  const [password, setPassword] = useState("cacete");
+
+  const navigate = useNavigate();
+
+  async function getLogin(event) {
+    event.preventDefault();
+    try {
+      const dados = { email: email, password: password };
+
+      const { data } = await api.post("/login", dados);
+
+      if (!data) {
+        return alert("Usuário ou senha incorretos");
+      }
+
+      localStorage.setItem("Token", data.token);
+
+      navigate("/");
+
+      //  return alert("Login realizado com sucesso!"), (window.location.href = "/");
+      return alert("Login realizado com sucesso!");
+    } catch (error) {
+      return alert(`Erro! Usuário ou senha incorretos!`, error);
+    }
+  }
   return (
     <>
       <Header />
@@ -71,6 +100,7 @@ function Login() {
             justifyContent: "center",
             // marginTop: "-300px",
           }}
+          onSubmit={getLogin}
         >
           <div
             style={{
@@ -104,7 +134,11 @@ function Login() {
                 borderRadius: "10px",
                 paddingLeft: "10px",
               }}
+              value={email}
+              id={email}
+              name={email}
               type="email"
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -140,7 +174,11 @@ function Login() {
                 borderRadius: "10px",
                 paddingLeft: "10px",
               }}
+              value={password}
+              id={password}
+              name={password}
               type="password"
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 
