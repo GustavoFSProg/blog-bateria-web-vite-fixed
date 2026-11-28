@@ -49,6 +49,8 @@ const ContainerGeral = styled.div`
 `;
 
 function Dashboard() {
+  const Avatar = localStorage.getItem("Avatar");
+
   return (
     <>
       <Header />
@@ -56,6 +58,9 @@ function Dashboard() {
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
 
             color: "white",
             marginBottom: "30px",
@@ -63,6 +68,12 @@ function Dashboard() {
           }}
         >
           <h1 style={{ fontSize: "34px" }}>DASHBOARD</h1>
+          <h2>Bem-vindo, {localStorage.getItem("Nome")}!</h2>
+          <img
+            src={Avatar}
+            alt="Avatar"
+            style={{ width: "158px", marginTop: "20px", borderRadius: "10%" }}
+          />
         </div>
       </ContainerGeral>
     </>

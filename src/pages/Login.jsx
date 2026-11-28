@@ -65,7 +65,10 @@ function Login() {
         return alert("Usuário ou senha incorretos");
       }
 
+      console.log(data);
       localStorage.setItem("Token", data.token);
+      localStorage.setItem("Avatar", data.data.avatar);
+      localStorage.setItem("Nome", data.data.name);
 
       navigate("/dashboard");
 
