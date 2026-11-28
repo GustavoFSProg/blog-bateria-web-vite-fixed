@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import App from "./App";
 import PostProfile from "./pages/PostProfile";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 
 function Routers() {
   return (
@@ -10,6 +11,7 @@ function Routers() {
         <Route path="/" element={<App />} />
         <Route path="/profile" element={<PostProfile />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );

@@ -67,7 +67,7 @@ function Login() {
 
       localStorage.setItem("Token", data.token);
 
-      navigate("/");
+      navigate("/dashboard");
 
       //  return alert("Login realizado com sucesso!"), (window.location.href = "/");
       return alert("Login realizado com sucesso!");
