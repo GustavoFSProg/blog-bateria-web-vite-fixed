@@ -120,7 +120,7 @@ function PostProfile() {
 
   useEffect(() => {
     GetOnePost();
-  }, []);
+  }, [likes]);
 
   return (
     <>
@@ -214,10 +214,10 @@ function PostProfile() {
 
                             alignItems: "center",
                           }}
-                          disabled="true"
+                          disabled={true}
                           onClick={() => UpdateLikes()}
                         >
-                          <ThumbUpAltIcon />
+                          <ThumbUpAltIcon style={{ color: "gray" }} />
                           <span
                             style={{
                               marginLeft: "7px",

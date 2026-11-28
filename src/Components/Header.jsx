@@ -73,16 +73,7 @@ function Header() {
           >
             LOGIN
           </Link>
-          <Link
-            style={{
-              textDecoration: "none",
-              color: "lightgray",
-              cursor: "pointer",
-              marginTop: "6px",
-            }}
-          >
-            LOGIN
-          </Link>
+
           <Link
             style={{
               textDecoration: "none",

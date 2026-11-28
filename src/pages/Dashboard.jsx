@@ -1,8 +1,8 @@
-import { useState } from "react";
-import Header from "../Components/Header";
+// import { useState } from "react";
 import styled from "styled-components";
-import api from "../api";
-import { useNavigate } from "react-router-dom";
+// import api from "../api";
+// import { useNavigate } from "react-router-dom";
+import HeaderAdmin from "../Components/HeaderAdmin";
 
 const Button = styled.button`
   display: flex;
@@ -53,7 +53,7 @@ function Dashboard() {
 
   return (
     <>
-      <Header />
+      <HeaderAdmin />
       <ContainerGeral>
         <div
           style={{
