@@ -70,9 +70,9 @@ function HeaderAdmin() {
               cursor: "pointer",
               marginTop: "6px",
             }}
-            to="/login"
+            to="/cadastro-post"
           >
-            CADASTRO DE ADMIN
+            CADASTRO DE POSTS
           </Link>
         </ContainerLinks>
       </ContainerAll>

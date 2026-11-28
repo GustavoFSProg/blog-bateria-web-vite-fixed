@@ -114,9 +114,10 @@ function CadastroAdmin() {
                 display: "flex",
                 flexDirection: "column",
                 // alignItems: "center",
-                width: "20%",
+                width: "50%",
                 height: "auto",
                 justifyContent: "center",
+                marginLeft: "100px",
               }}
             >
               <span
@@ -129,7 +130,7 @@ function CadastroAdmin() {
                   fontWeight: "bold",
                 }}
               >
-                Imagem
+                Selecione o Avatar
               </span>
               <input
                 placeholder="Selecione o Avatar"

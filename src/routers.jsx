@@ -4,6 +4,7 @@ import PostProfile from "./pages/PostProfile";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import CadastroAdmin from "./pages/CastroAdmin";
+import CadastroPost from "./pages/CastroPost";
 
 function Routers() {
   return (
@@ -14,6 +15,7 @@ function Routers() {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/cadastro-admin" element={<CadastroAdmin />} />
+        <Route path="/cadastro-post" element={<CadastroPost />} />
       </Routes>
     </BrowserRouter>
   );
