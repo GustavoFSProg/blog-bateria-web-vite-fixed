@@ -59,6 +59,7 @@ function HeaderAdmin() {
               cursor: "pointer",
               marginTop: "6px",
             }}
+            to="/cadastro-post"
           >
             CADASTRO DE POST
           </Link>
