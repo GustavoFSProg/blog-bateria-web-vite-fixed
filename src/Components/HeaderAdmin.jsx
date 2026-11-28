@@ -59,9 +59,9 @@ function HeaderAdmin() {
               cursor: "pointer",
               marginTop: "6px",
             }}
-            to="/cadastro-post"
+            to="/cadastro-admin"
           >
-            CADASTRO DE POST
+            CADASTRO DE ADMINS
           </Link>
           <Link
             style={{

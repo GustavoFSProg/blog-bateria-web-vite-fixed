@@ -4,6 +4,7 @@ import styled from "styled-components";
 // import { useNavigate } from "react-router-dom";
 import HeaderAdmin from "../Components/HeaderAdmin";
 import { useState } from "react";
+import api from "../api";
 
 const Button = styled.button`
   display: flex;
@@ -49,11 +50,33 @@ const ContainerGeral = styled.div`
   }
 `;
 
-function CadastroPost() {
+function CadastroAdmin() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [avatar, setAvatar] = useState([]);
+
+  async function Cadastro(event) {
+    event.preventDefault();
+    try {
+      const data = new FormData();
+
+      data.append("avatar", avatar);
+      data.append("name", name);
+      data.append("email", email);
+      data.append("password", password);
+
+      const post = await api.post("/create-admin", data);
+
+      if (!post) {
+        return alert("Erro no cadastro!");
+      }
+
+      return alert("Usuário Cadastrado com sucesso!");
+    } catch (error) {
+      return alert("ERRO!!", error);
+    }
+  }
 
   return (
     <>
@@ -71,7 +94,7 @@ function CadastroPost() {
             marginTop: "-250px",
           }}
         >
-          <h1 style={{ fontSize: "34px" }}>CADASTRO DO POST!</h1>
+          <h1 style={{ fontSize: "34px" }}>CADASTRO DE ADMINS!</h1>
 
           <form
             style={{
@@ -84,7 +107,7 @@ function CadastroPost() {
               // marginTop: "-300px",
               marginLeft: "-220px",
             }}
-            //  onSubmit={getLogin}
+            onSubmit={Cadastro}
           >
             <div
               style={{
@@ -109,7 +132,7 @@ function CadastroPost() {
                 Imagem
               </span>
               <input
-                placeholder="Email"
+                placeholder="Selecione o Avatar"
                 style={{
                   display: "flex",
                   width: "355px",
@@ -118,11 +141,10 @@ function CadastroPost() {
                   borderRadius: "10px",
                   paddingLeft: "10px",
                 }}
-                value={avatar}
                 id={avatar}
                 name={avatar}
                 type="file"
-                onChange={(e) => setAvatar(e.target.value)}
+                onChange={(e) => setAvatar(e.target.files[0])}
               />
             </div>
 
@@ -162,7 +184,7 @@ function CadastroPost() {
                 value={name}
                 id={name}
                 name={name}
-                type="email"
+                type="text"
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
@@ -247,7 +269,7 @@ function CadastroPost() {
               />
             </div>
 
-            <Button type="submit">CADASTRAR POST</Button>
+            <Button type="submit">CADASTRAR ADMINISTRADOR</Button>
           </form>
         </div>
       </ContainerGeral>
@@ -255,4 +277,4 @@ function CadastroPost() {
   );
 }
 
-export default CadastroPost;
+export default CadastroAdmin;

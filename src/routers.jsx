@@ -3,7 +3,7 @@ import App from "./App";
 import PostProfile from "./pages/PostProfile";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import CadastroPost from "./pages/CaastroPost";
+import CadastroAdmin from "./pages/CastroAdmin";
 
 function Routers() {
   return (
@@ -13,7 +13,7 @@ function Routers() {
         <Route path="/profile" element={<PostProfile />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/cadastro-post" element={<CadastroPost />} />
+        <Route path="/cadastro-admin" element={<CadastroAdmin />} />
       </Routes>
     </BrowserRouter>
   );
