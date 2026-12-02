@@ -66,7 +66,7 @@ function Login() {
       }
 
       console.log(data);
-      localStorage.setItem("Token", data.token);
+      localStorage.setItem("token", data.token);
       localStorage.setItem("Avatar", data.data.avatar);
       localStorage.setItem("Nome", data.data.name);
 
