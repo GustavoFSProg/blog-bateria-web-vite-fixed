@@ -84,17 +84,55 @@ function App() {
 
   const navigate = useNavigate();
 
-  async function GetPosts() {
+  const Token = localStorage.getItem("token");
+
+  async function Validacao() {
     try {
-      const { data } = await api.get("/get-posts");
+      console.log(Token);
+
+      const { data } = await api.post(`/validacao`, { token: Token });
 
       if (!data) {
-        return alert("Erro, posts não encontrados!!");
+        return alert("Erro, token inválido!!");
+      }
+      // alert(`Token válido!!`);
+
+      return true;
+    } catch (error) {
+      alert(error);
+      return false;
+    }
+  }
+
+  async function GetPosts() {
+    try {
+      const bool = await Validacao();
+      if (bool === true) {
+        const { data } = await api.get("/get-posts");
+
+        setPosts(data);
+
+        return data;
       }
 
-      setPosts(data);
+      // const { data } = await api.get(
+      //   `/get-posts`,
+      //   {
+      //     body: { token: Token },
+      //   },
 
-      return data;
+      // {
+      // headers: {
+      //   token: `${token}`,
+      //   Authorization: `Bearer ${token}`,
+      // },
+      // token,
+      // }
+
+      // if (!data) {
+      //   return alert("Erro, posts não encontrados!!");
+      // }
+      return alert("Erro, Token Inválido!!");
     } catch (error) {
       return alert(error);
     }
